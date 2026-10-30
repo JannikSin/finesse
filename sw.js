@@ -1,4 +1,4 @@
-﻿const CACHE = 'finesse-v16';
+﻿const CACHE = 'finesse-v17';
 const PRECACHE = [
   "./suggest.css",
   './suggest.js',

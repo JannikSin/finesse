@@ -9,7 +9,7 @@ import {
 import {
   newRound, forbiddenBid, submitBid, legalMoves, currentTurn, playCard, SEQ,
 } from './ohhell.engine.js';
-import { estimateTricks, botBid, botPlay, adviseMove } from './ohhell.coach.js';
+import { estimateTricks, hookBid, botBid, botPlay, adviseMove } from './ohhell.coach.js';
 
 const viewFor = trump => c => frenchView(c, x => x[1] === trump);
 
@@ -35,8 +35,7 @@ const bidDrill = {
   grade(scene, answer) {
     const a = Number(answer);
     const { est, bid, reasons } = estimateTricks(scene.hand, scene.trump);
-    let book = Math.min(bid, scene.n);
-    if (book === scene.forbidden) book = book > 0 ? book - 1 : book + 1;
+    const book = hookBid(bid, scene.n, scene.forbidden);
     const off = Math.abs(a - book);
     return {
       right: off === 0,
@@ -129,7 +128,9 @@ function Table({ onResult }) {
 
     ${myBid && g.coach && (() => {
       const est = estimateTricks(s.hands[0], s.trump);
-      return html`<${CoachNote} text=${`Count says ${Math.min(est.bid, s.n)} (raw ${est.est.toFixed(1)}). ${est.reasons[0] || 'No sure winners: zero is a fine bid.'}`} />`;
+      const book = hookBid(est.bid, s.n, forbidden);
+      const hooked = forbidden !== null && Math.min(est.bid, s.n) === forbidden;
+      return html`<${CoachNote} text=${`Count says ${book} (raw ${est.est.toFixed(1)}${hooked ? `, hook forbids ${forbidden}` : ''}). ${est.reasons[0] || 'No sure winners: zero is a fine bid.'}`} />`;
     })()}
     ${myPlay && g.coach && (() => {
       const adv = adviseMove(s, 0, 'expert');
