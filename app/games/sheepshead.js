@@ -165,9 +165,10 @@ function Table({ onResult }) {
   };
 
   useEffect(() => {
+    // expire the bubble on its own timer so it cannot outlive its window,
+    // even when no bot move is due (your turn, hand over)
+    const tt = g.talk && setTimeout(() => { g.talk = null; bump(); }, Math.max(0, g.talk.until - Date.now()));
     const t = setTimeout(() => {
-      // expire the bubble with a re-render so it cannot outlive its window
-      if (g.talk && Date.now() > g.talk.until) { g.talk = null; bump(); }
       if (g.lastTrick) { g.lastTrick = null; bump(); return; }
       if (s.phase === 'pick' && s.turn !== 0) {
         const seat = s.turn;
@@ -196,7 +197,7 @@ function Table({ onResult }) {
         stepPlay(adv.card, seat); bump();
       }
     }, g.lastTrick ? 5000 : s.phase === 'play' ? getSpeedPref() : 350);
-    return () => clearTimeout(t);
+    return () => { clearTimeout(t); clearTimeout(tt); };
   });
 
   function stepPlay(card, seat) {
