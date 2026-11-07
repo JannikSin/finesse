@@ -118,7 +118,7 @@ function Table({ onResult }) {
       <button class="big" onClick=${() => {
         if (gameOver) { g.roundNo = 0; g.dealer = 3; g.totals = [0, 0, 0, 0]; }
         else { g.roundNo++; g.dealer = (g.dealer + 1) % 4; }
-        g.s = newRound(g.roundNo, g.dealer); bump();
+        g.s = newRound(g.roundNo, g.dealer); g.showTrick = null; bump();
       }}>${gameOver ? 'New game' : 'Next round'}</button>
     </div>`}
 
