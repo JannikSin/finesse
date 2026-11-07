@@ -6,7 +6,7 @@
 // yet (doubles, Gerber, Rule of 20) the scene computes the book answer itself.
 // Pure module: imports engine + bid only.
 
-import { SUITS, RANKS, hcp, sortHand, suitCards, newAuction, makeCall } from './bridge.engine.js';
+import { SUITS, RANKS, hcp, isBalanced, sortHand, suitCards, newAuction, makeCall } from './bridge.engine.js';
 import {
   openingBid, responseTo, staymanReply, transferReply, blackwoodReply,
   botCall, callLabel, aces, getOpenMin, advanceNegative, featureReply,
@@ -105,6 +105,10 @@ function balancedLens(rng, s, h) {
   return { S: s, H: h, D: d, C: c };
 }
 
+// A "you opened 1NT" scene must show a real 1NT opener: balanced (balancedLens
+// can still deal two doubletons) and 15-17 (buildHand's HCP nudge can miss).
+const isNTOpener = hand => isBalanced(hand) && hcp(hand) >= 15 && hcp(hand) <= 17;
+
 const callChoices = ids => ids.map(b => ({ id: b, label: b === 'X' ? 'Double' : callLabel(b) }));
 const strip = pairs => pairs.map(([who, call]) => ({ who, call }));
 
@@ -131,6 +135,7 @@ const GEN = {
       const h = pick(rng, s === 4 ? [2, 3, 4] : [2, 3, 4]);
       if (s + h > 8) return null;
       const hand = buildHand(rng, balancedLens(rng, Math.max(s, 2), Math.max(h, 2)), 15, 17);
+      if (!isNTOpener(hand)) return null;
       const v = staymanReply(hand);
       return {
         hand, strip: strip([['You', '1N'], ['LHO', 'P'], ['Partner', '2C'], ['RHO', 'P'], ['You', null]]),
@@ -159,6 +164,7 @@ const GEN = {
     rng => { // opener must complete
       const t = pick(rng, ['2D', '2H']);
       const hand = buildHand(rng, balancedLens(rng, pick(rng, [2, 3]), pick(rng, [2, 3])), 15, 17);
+      if (!isNTOpener(hand)) return null;
       const v = transferReply(t);
       return {
         hand, strip: strip([['You', '1N'], ['LHO', 'P'], ['Partner', t], ['RHO', 'P'], ['You', null]]),
