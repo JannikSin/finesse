@@ -129,7 +129,10 @@ function Table({ onResult }) {
 
     ${myBid && g.coach && (() => {
       const est = estimateTricks(s.hands[0], s.trump);
-      return html`<${CoachNote} text=${`Count says ${Math.min(est.bid, s.n)} (raw ${est.est.toFixed(1)}). ${est.reasons[0] || 'No sure winners: zero is a fine bid.'}`} />`;
+      let book = Math.min(est.bid, s.n);
+      if (book === forbidden) book = book > 0 ? book - 1 : book + 1; // same hook shift as the drill and botBid
+      const hook = book !== Math.min(est.bid, s.n) ? `, hook forbids ${forbidden}` : '';
+      return html`<${CoachNote} text=${`Count says ${book} (raw ${est.est.toFixed(1)}${hook}). ${est.reasons[0] || 'No sure winners: zero is a fine bid.'}`} />`;
     })()}
     ${myPlay && g.coach && (() => {
       const adv = adviseMove(s, 0, 'expert');
