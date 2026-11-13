@@ -40,6 +40,8 @@ test('bridge: major raises follow SAYC ladders', () => {
   assert.equal(responseTo('1H', ['2H', '3H', '4H', 'AS', '2S', '3S', 'KD', '4D', '5D', '2C', '3C', '4C', '5C']).call, '2H');
   // 13+, 4-card support -> Jacoby 2NT
   assert.equal(responseTo('1H', ['KH', 'QH', '3H', '2H', 'AS', '2S', '3S', 'AD', '4D', '5D', 'KC', '3C', '4C']).call, '2N');
+  // 10 HCP, 3 hearts, 4 spades -> 1S (forcing), never the 2S jump shift
+  assert.equal(responseTo('1H', ['AS', 'QS', 'JS', '2S', 'KH', '3H', '4H', '2D', '3D', '4D', '2C', '3C', '4C']).call, '1S');
 });
 
 test('bridge: convention replies', () => {
