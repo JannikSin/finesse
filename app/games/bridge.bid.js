@@ -491,6 +491,7 @@ export function gradeLeads(hand, contract) {
       else if (c[1] === trump) g[c] = ['bad', 'Leading trump honors does declarer\'s drawing for free.'];
       else if (hasAK && i === 0) g[c] = ['best', 'Ace from ace-king: cash it, keep the lead, see dummy before deciding more.'];
       else if (l === 1 && c[0] !== 'A') g[c] = ['best', 'A singleton: partner wins and gives you a ruff.'];
+      else if (hasAK && i === 1) g[c] = ['good', 'King from ace-king, by agreement it promises the ace: a sound lead, just the less common card for it.'];
       else if (sequenceTop(c)) g[c] = ['good', 'Top of a sequence: safe and constructive.'];
       else if (c[0] === 'A') g[c] = ['okay', 'An unsupported ace lead often beats air; aces are meant to capture honors.'];
       else if (s[0][0] === 'A' && i > 0) g[c] = ['terrible', 'Never underlead an ace against a suit contract: declarer scores a singleton king and laughs.'];
