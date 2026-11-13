@@ -247,7 +247,7 @@ function Table({ onResult }) {
   const freshDeal = () => {
     g.dealer = (g.dealer + 1) % 4; g.board++;
     g.a = newAuction(g.dealer, deal(), vulForBoard(g.board));
-    g.myCalls = []; g.lastAdvice = null; g.peek = false;
+    g.myCalls = []; g.lastAdvice = null; g.peek = false; g.showTrick = null;
   };
   const callAs = b => {
     const adv = adviseCall(a, 0);
