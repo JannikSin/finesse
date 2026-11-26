@@ -112,7 +112,7 @@ function Table({ onResult }) {
       <span class="call">Totals: ${g.scores.map((sc, i) => `${NAMES[i]} ${sc}`).join(' · ')}${over ? ` · GAME: ${NAMES[g.scores.indexOf(Math.min(...g.scores))]} wins` : ''}</span>
       <button class="big" onClick=${() => {
         if (over) { g.scores = [0, 0, 0, 0]; g.handNo = 0; } else g.handNo++;
-        g.s = prep(newHand(g.handNo), g); g.passSel = []; bump();
+        g.s = prep(newHand(g.handNo), g); g.passSel = []; g.showTrick = null; bump();
       }}>${over ? 'New game' : 'Next hand'}</button>
     </div>`}
 

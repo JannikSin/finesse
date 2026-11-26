@@ -172,7 +172,7 @@ function Table({ onResult }) {
       <span class="call">Us ${g.scores[0]} · Them ${g.scores[1]}${Math.max(...g.scores) >= 10 ? (g.scores[0] >= 10 ? ' · GAME: you win!' : ' · GAME: they win.') : ''}</span>
       <button class="big" onClick=${() => {
         if (Math.max(...g.scores) >= 10) g.scores = [0, 0];
-        g.s = newHand((s.dealer + 1) % 4); bump();
+        g.s = newHand((s.dealer + 1) % 4); g.showTrick = null; bump();
       }}>${Math.max(...g.scores) >= 10 ? 'New game' : 'Next hand'}</button>
     </div>`}
 
