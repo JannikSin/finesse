@@ -90,6 +90,7 @@ export function responseTo(open, hand) {
       if (tp >= 10 && tp <= 12 && len(hand, su) >= 4) return { call: '3' + su, why: why('Limit raise: 10-12 support points with 4 trumps invites game.') };
       if (tp >= 6 && tp <= 9) return { call: '2' + su, why: why('Simple raise: 6-9 with 3-card support. Support with support.') };
       if (tp >= 10) {
+        if (open === '1H' && len(hand, 'S') >= 4 && p >= 6) return { call: '1S', why: why('10+ with 3 hearts and 4 spades: bid 1♠ first (forcing), support hearts next turn. 2♠ here would be a jump shift.') };
         const lg2 = longest(hand);
         const other = lg2 !== su && len(hand, lg2) >= 4 ? lg2 : SUITS.find(x => x !== su && len(hand, x) >= 4);
         if (other) return { call: '2' + other, why: why('10+ with only 3-card support: show a new suit first (two-level promises 10+), support next turn.') };
@@ -491,6 +492,7 @@ export function gradeLeads(hand, contract) {
       else if (c[1] === trump) g[c] = ['bad', 'Leading trump honors does declarer\'s drawing for free.'];
       else if (hasAK && i === 0) g[c] = ['best', 'Ace from ace-king: cash it, keep the lead, see dummy before deciding more.'];
       else if (l === 1 && c[0] !== 'A') g[c] = ['best', 'A singleton: partner wins and gives you a ruff.'];
+      else if (hasAK && i === 1) g[c] = ['good', 'King from ace-king, by agreement it promises the ace: a sound lead, just the less common card for it.'];
       else if (sequenceTop(c)) g[c] = ['good', 'Top of a sequence: safe and constructive.'];
       else if (c[0] === 'A') g[c] = ['okay', 'An unsupported ace lead often beats air; aces are meant to capture honors.'];
       else if (s[0][0] === 'A' && i > 0) g[c] = ['terrible', 'Never underlead an ace against a suit contract: declarer scores a singleton king and laughs.'];

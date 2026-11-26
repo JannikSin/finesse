@@ -40,6 +40,8 @@ test('bridge: major raises follow SAYC ladders', () => {
   assert.equal(responseTo('1H', ['2H', '3H', '4H', 'AS', '2S', '3S', 'KD', '4D', '5D', '2C', '3C', '4C', '5C']).call, '2H');
   // 13+, 4-card support -> Jacoby 2NT
   assert.equal(responseTo('1H', ['KH', 'QH', '3H', '2H', 'AS', '2S', '3S', 'AD', '4D', '5D', 'KC', '3C', '4C']).call, '2N');
+  // 10 HCP, 3 hearts, 4 spades -> 1S (forcing), never the 2S jump shift
+  assert.equal(responseTo('1H', ['AS', 'QS', 'JS', '2S', 'KH', '3H', '4H', '2D', '3D', '4D', '2C', '3C', '4C']).call, '1S');
 });
 
 test('bridge: convention replies', () => {
@@ -109,6 +111,7 @@ test('bridge: lead grading', () => {
   assert.equal(nt.grades['QH'][0], 'best'); // top of sequence
   const suit = gradeLeads(hand, { strain: 'C', level: 4 });
   assert.equal(suit.grades['AS'][0], 'best'); // ace from AK
+  assert.equal(suit.grades['KS'][0], 'good'); // king from AK is a sound lead, never "underleading"
   const under = gradeLeads(['AS', '2S', '3S', '4S', 'QH', '2H', '3H', '2D', '3D', '4D', '2C', '3C', '4C'], { strain: 'H', level: 4 });
   assert.equal(under.grades['2S'][0], 'terrible'); // underleading an ace vs suit
 });
