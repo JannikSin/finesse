@@ -6,7 +6,7 @@ import * as EC from '../app/games/euchre.coach.js';
 import * as H from '../app/games/hearts.engine.js';
 import * as HC from '../app/games/hearts.coach.js';
 import * as O from '../app/games/ohhell.engine.js';
-import { estimateTricks, botBid, botPlay as ohBotPlay } from '../app/games/ohhell.coach.js';
+import { estimateTricks, hookBid, botBid, botPlay as ohBotPlay } from '../app/games/ohhell.coach.js';
 import {
   DECK as ROOK_DECK, pointsOf, deal as rookDeal, evalBid,
   sortRook, bestTrumpColor, evalNest, gradeNest, isTrumpRook,
@@ -157,6 +157,17 @@ test('oh hell: full games with bots, exact10 scoring', () => {
 test('oh hell: estimate counts aces and trump honors', () => {
   const { bid } = estimateTricks(['AS', 'AH', 'KD', '2C', '3C', '4C', '5C'], 'C');
   assert.ok(bid >= 2, 'two aces at least');
+});
+
+test('oh hell: the hook shifts the book bid, never recommends the forbidden one', () => {
+  assert.equal(hookBid(2, 5, 2), 1); // hooked: round down
+  assert.equal(hookBid(0, 5, 0), 1); // hooked at zero: up
+  assert.equal(hookBid(9, 3, null), 3); // clamped to the deal
+  assert.equal(hookBid(3, 3, 3), 2); // clamped THEN hooked
+  for (let n = 1; n <= 7; n++) for (let f = 0; f <= n; f++) for (let b = 0; b <= n + 2; b++) {
+    const r = hookBid(b, n, f);
+    assert.ok(r !== f && r >= 0 && r <= n, `hookBid(${b}, ${n}, ${f}) = ${r}`);
+  }
 });
 
 // ---- rook (house rules: bird 25 and lowest, 125 in play, bids from 50) -----

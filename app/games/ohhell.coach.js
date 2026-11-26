@@ -22,6 +22,14 @@ export function estimateTricks(hand, trump) {
   return { est, bid: Math.max(0, Math.round(est)), reasons };
 }
 
+// clamp to 0..n, then step off the dealer hook: the one rule the drill,
+// the table coach and the bots all share
+export function hookBid(bid, n, forbidden) {
+  bid = Math.min(Math.max(bid, 0), n);
+  if (bid === forbidden) bid = bid > 0 ? bid - 1 : bid + 1;
+  return Math.min(Math.max(bid, 0), n);
+}
+
 export function botBid(s, seat, level = 'solid') {
   let bid;
   if (level === 'novice') {
@@ -40,10 +48,7 @@ export function botBid(s, seat, level = 'solid') {
       }
     }
   }
-  bid = Math.min(Math.max(bid, 0), s.n);
-  const forbidden = forbiddenBid(s, seat);
-  if (bid === forbidden) bid = bid > 0 ? bid - 1 : bid + 1;
-  return Math.min(Math.max(bid, 0), s.n);
+  return hookBid(bid, s.n, forbiddenBid(s, seat));
 }
 
 export function botPlay(s, seat, level = 'solid') {

@@ -27,7 +27,10 @@ function loadStats() {
   try {
     // migrate the sheepdog-era stores
     const v2 = JSON.parse(localStorage.getItem('sheepdog.v2'));
-    if (v2 && v2.games) { localStorage.removeItem('sheepdog.v2'); return v2; }
+    if (v2 && typeof v2.games === 'object' && v2.games !== null) {
+      localStorage.removeItem('sheepdog.v2');
+      return { games: v2.games, table: (typeof v2.table === 'object' && v2.table) || {} };
+    }
     const v1 = JSON.parse(localStorage.getItem('sheepdog.v1'));
     if (v1 && v1.pick) {
       fresh.games.sheepshead = { pick: v1.pick, lead: v1.lead };
