@@ -42,6 +42,9 @@ test('bridge: major raises follow SAYC ladders', () => {
   assert.equal(responseTo('1H', ['KH', 'QH', '3H', '2H', 'AS', '2S', '3S', 'AD', '4D', '5D', 'KC', '3C', '4C']).call, '2N');
   // 10 HCP, 3 hearts, 4 spades -> 1S (forcing), never the 2S jump shift
   assert.equal(responseTo('1H', ['AS', 'QS', 'JS', '2S', 'KH', '3H', '4H', '2D', '3D', '4D', '2C', '3C', '4C']).call, '1S');
+  // 5-5 in the majors over a minor: spades first; 4-4 still bids up the line.
+  assert.equal(responseTo('1C', ['AS', 'QS', '4S', '3S', '2S', 'KH', '5H', '4H', '3H', '2H', '2D', '3D', '2C']).call, '1S');
+  assert.equal(responseTo('1C', ['AS', 'QS', '3S', '2S', 'KH', '4H', '3H', '2H', '2D', '3D', '4D', '2C', '3C']).call, '1H');
 });
 
 test('bridge: convention replies', () => {

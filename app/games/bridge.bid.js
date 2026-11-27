@@ -106,7 +106,7 @@ export function responseTo(open, hand) {
     return { call: 'P', why: why('Under 6 points: pass even with support. Bidding invites a level you cannot survive.') };
   }
   if (open === '1C' || open === '1D') {
-    const mj = ['H', 'S'].filter(su => len(hand, su) >= 4).sort((a, b) => len(hand, b) - len(hand, a))[0];
+    const mj = ['H', 'S'].filter(su => len(hand, su) >= 4).sort((a, b) => len(hand, b) - len(hand, a) || (len(hand, a) >= 5 ? (a === 'S' ? -1 : 1) : 0))[0]; // 5-5: spades first; 4-4: up the line
     if (mj && p >= 6) return { call: '1' + mj, why: why(`6+ points and a 4-card major: majors before minor raises, always hunting the 8-card major fit.`) };
     if (len(hand, open[1]) >= 5 && p >= 6) return { call: '2' + open[1], why: why('6-9 with 5-card support: raise the minor.') };
     if (p >= 6 && p <= 10) return { call: '1N', why: why('6-10 balanced, no major: 1NT.') };
