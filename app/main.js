@@ -122,10 +122,10 @@ function App() {
   const back = home ? null : g && mode ? '#' + g.id : '#';
   const title = home || !g ? 'Finesse'
     : !mode ? g.name
-    : mode === 'table' ? `${g.name} · At the Table`
+    : mode === 'table' && g.Table ? `${g.name} · At the Table`
     : mode === 'study' ? `${g.name} · Study`
     : g.screens && Object.hasOwn(g.screens, mode) ? `${g.name} · ${g.screens[mode].title}`
-    : `${g.name} · ${(g.drills.find(d => d.id === mode) || {}).title || g.name}`;
+    : `${g.name} · ${(g.drills.find(d => d.id === mode) || g.drills[0]).title}`; // same fallback as the body below
   const endTour = () => { localStorage.setItem('finesse.tour', 'done'); setTour(false); };
   return html`<div class="shell">
     ${tour && html`<${Tour} onDone=${endTour} />`}
