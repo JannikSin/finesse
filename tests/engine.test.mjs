@@ -256,6 +256,13 @@ test('coach: lead grades', () => {
   assert.equal(g3.grades['QD'][0], 'bad');
 });
 
+test('coach: partner never graded okay for an illegal called-suit lead', () => {
+  // Trumpless partner: the engine forbids leading KH (called suit, not the ace).
+  const g = gradeLeads(['AH', 'KH', '9S'], 'partner', 'H');
+  assert.equal(g.grades['KH'][0], 'terrible');
+  assert.equal(g.grades['9S'][0], 'okay');
+});
+
 test('rules module purity: engine and coach import nothing external', async () => {
   const fs = await import('node:fs');
   for (const f of ['sheepshead.engine.js', 'sheepshead.coach.js', 'sheepshead.study.js', 'euchre.engine.js', 'euchre.coach.js', 'hearts.engine.js', 'hearts.coach.js', 'ohhell.engine.js', 'ohhell.coach.js', 'rook.logic.js']) {

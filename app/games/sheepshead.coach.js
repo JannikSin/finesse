@@ -125,6 +125,7 @@ export function gradeLeads(hand, role, calledSuit) {
       else g[c] = ['bad', 'You hold trump: the picker leads it. A fail lead hands tempo to the defense.'];
     } else if (role === 'partner') {
       if (c === ('A' + calledSuit)) g[c] = ['terrible', 'Never lead the called ace: it announces you and wastes its walk.'];
+      else if (calledSuit && c[1] === calledSuit && !isTrump(c)) g[c] = ['terrible', 'Not allowed: the partner may lead the called suit only with the ace itself.'];
       else if (c === 'QC') g[c] = ['best', 'Queen of clubs first is textbook: partner leads trump for the picker.'];
       else if (isTrump(c) && c === smallestTrump) g[c] = ['best', 'Partner leads a SMALL trump: it still draws a round and the picker puts a big one on it (Strupp Rule 22).'];
       else if (isTrump(c)) g[c] = ['good', 'Trump lead is right; the book prefers your smallest, the picker covers it.'];
