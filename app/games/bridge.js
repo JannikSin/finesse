@@ -139,7 +139,7 @@ const respondDrill = {
 const conventionDrill = {
   id: 'convention', title: 'Convention Check', hint: 'Stayman, transfers, Blackwood, and the whole gadget book.', kind: 'choice',
   scene() {
-    // Half the reps come from the written quiz bank (all 11 conventions),
+    // Half the reps come from the written quiz bank (every convention in the hub),
     // half are dealt hands for the three conventions the bots play out.
     if (Math.random() < 0.5) {
       const q = QUIZ[Math.floor(Math.random() * QUIZ.length)];
@@ -593,7 +593,7 @@ function Conventions() {
     <p class="spinehead">The spine · the six numbers the whole system hangs on</p>
     <${NumRow} tiles=${SPINE} />
     ${CONVENTIONS.map(cv => html`<${ConvCard} key=${cv.id} cv=${cv} st=${mastery[cv.id]} record=${record} />`)}
-    <a class="tile" href="#bridge/convention"><b>Convention Check</b><span>The mixed drill: quiz questions across all 11 plus dealt hands. Different muscle, same numbers.</span></a>
+    <a class="tile" href="#bridge/convention"><b>Convention Check</b><span>The mixed drill: quiz questions across all ${CONVENTIONS.length} plus dealt hands. Different muscle, same numbers.</span></a>
     <a class="tile" href="#bridge/auction"><b>Bid the Hand</b><span>Whole auctions where the conventions show up uninvited. The final exam.</span></a>
     <div class="btnrow wrap controls-row">
       <span class="scene">Openings:</span>

@@ -151,6 +151,12 @@ test('bridge: convention quiz bank is well-formed', async () => {
   assert.equal(QUIZ.length, CONVENTIONS.reduce((n, c) => n + c.quiz.length, 0));
 });
 
+test('bridge: no hard-coded convention count in the module text', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../app/games/bridge.js', import.meta.url), 'utf8');
+  assert.ok(!/all 11\b/.test(src), 'the hub has more than 11 conventions; count from CONVENTIONS');
+});
+
 test('bridge: bid-only auctions terminate at both opening thresholds', async () => {
   const { setOpenMin } = await import('../app/games/bridge.bid.js');
   for (const min of [13, 12]) {
