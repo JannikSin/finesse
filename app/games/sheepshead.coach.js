@@ -258,8 +258,13 @@ export function adviseMove(s, seat, level = 'expert') {
     // Grade against the FULL hand (suit lengths, trump holdings), pick from
     // the legal cards only.
     const { grades } = gradeLeads(hand, role, s.calledSuit);
+    // A picker with no queens leads the SMALL trump (Strupp Rule 5), so the
+    // trump tie-break flips to weakest-first; otherwise biggest first.
+    const smallFirst = role === 'picker' && queens(hand).length === 0;
     const ranked = [...legal].sort((a, b) => TIERS.indexOf(grades[a][0]) - TIERS.indexOf(grades[b][0]) ||
-      (isTrump(a) && isTrump(b) ? trumpPower(a) - trumpPower(b) : points(a) - points(b)));
+      (isTrump(a) && isTrump(b)
+        ? (smallFirst ? trumpPower(b) - trumpPower(a) : trumpPower(a) - trumpPower(b))
+        : points(a) - points(b)));
     const card = ranked[0];
     // Expert PICKER refinement: with the boss trump in hand, lead it — a
     // certain trick that pulls two enemy trump. Picker-only: the partner

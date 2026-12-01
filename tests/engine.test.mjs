@@ -193,6 +193,17 @@ test('coach: expert end-position play fires on trick 4 (and only for expert)', (
   assert.notEqual(solid, 'QC', 'solid never plays over its mate here');
 });
 
+test('coach: queenless picker leads the SMALL trump its reason promises (Strupp Rule 5)', () => {
+  const s = newHand(0, rng); // first seat = 1 leads
+  s.phase = 'play'; s.picker = 1; s.partner = 2;
+  s.calledSuit = 'H'; s.calledAce = 'AH';
+  s.hands[1] = sortHand(['JC', 'AD', 'TD', '7D', '7H', '8C']);
+  for (const level of ['novice', 'solid', 'expert']) {
+    const adv = adviseMove(s, 1, level);
+    assert.equal(adv.card, '7D', level + ': smallest trump, not the ace');
+  }
+});
+
 test('coach: pick verdicts follow the book', () => {
   assert.equal(evalPick(['QC', 'QS', 'QH', 'JD', '7D', 'AC'], 2).verdict, 'pick'); // 5 trump
   assert.equal(evalPick(['QC', 'QS', '7D', 'AC', 'TC', '9S'], 1).verdict, 'pick'); // 2 queens + trump + bury points
