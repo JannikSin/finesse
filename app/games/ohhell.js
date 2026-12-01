@@ -176,7 +176,7 @@ const STUDY = [
   {
     title: 'Level 2 · The hook and playing to N',
     body: [
-      'The dealer may not make bids sum to the tricks available. When the hook eats your honest number: round DOWN weak (ducking beats winning), UP strong.',
+      'The dealer may not make bids sum to the tricks available. When the hook eats your honest number: step DOWN one (ducking a trick is easier than winning an extra), and only from zero step up to one.',
       'A hooked dealer\'s bid is forced, not informative. Discount it when reading the table.',
       'Under your bid: win cheaply with your smallest sufficient card. At your bid: duck everything, play just under the current winner.',
       'Shed forced winners EARLY: a high card in a suit others are void in only gets more unavoidable each trick.',

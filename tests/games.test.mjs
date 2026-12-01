@@ -170,6 +170,14 @@ test('oh hell: the hook shifts the book bid, never recommends the forbidden one'
   }
 });
 
+test('oh hell: study text on the hook matches hookBid (step down, up only from zero)', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../app/games/ohhell.js', import.meta.url), 'utf8');
+  assert.ok(!src.includes('UP strong'), 'study must not tell a strong dealer to bid up');
+  assert.ok(src.includes('step DOWN one'), 'study teaches the step-down hookBid uses');
+  assert.equal(hookBid(4, 7, 4), 3, 'a strong hooked count still steps down');
+});
+
 // ---- rook (house rules: bird 25 and lowest, 125 in play, bids from 50) -----
 test('rook: house deck, bird worth one full color, 125 total', () => {
   assert.equal(ROOK_DECK.length, 41);
