@@ -140,11 +140,13 @@ function App() {
       : mode === 'table' && g.Table ? html`<${g.Table} onResult=${r => {
           const t = tableStats(g.id);
           t.hands++; if (r.won) t.won++; t.score += r.delta || 0;
+          globalThis.Usage?.event('hand-played'); // a count for usage.js, nothing about the hand
           saveStats();
         }} key=${g.id} />`
       : g.screens && Object.hasOwn(g.screens, mode) ? html`<${g.screens[mode].C} onResult=${r => {
           const st = drillStats(g.id, mode);
           st.total++; if (r.right) { st.right++; st.streak++; } else st.streak = 0;
+          globalThis.Usage?.event('drill-answered');
           saveStats();
         }} key=${g.id + mode} />`
       : html`<${Drill} g=${g} drill=${g.drills.find(d => d.id === mode) || g.drills[0]} key=${g.id + mode} />`}
@@ -196,6 +198,7 @@ function Drill({ g, drill }) {
 
   const finish = res => {
     st.total++; if (res.right) { st.right++; st.streak++; } else st.streak = 0;
+    globalThis.Usage?.event('drill-answered');
     saveStats();
     setAnswer(res);
   };

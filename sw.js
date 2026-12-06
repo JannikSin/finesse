@@ -1,7 +1,8 @@
-﻿const CACHE = 'finesse-v19';
+﻿const CACHE = 'finesse-v20';
 const PRECACHE = [
   "./suggest.css",
   './suggest.js',
+  './usage.js',
   './',
   './index.html',
   './manifest.webmanifest',
