@@ -114,7 +114,7 @@ function Table({ onResult }) {
       <b>${s.result.pts[0] > 0 ? `Made it: ${s.bids[0]} bid, +${s.result.pts[0]}.` : `Busted: bid ${s.bids[0]}, took ${s.tricks[0]}.`}</b>
       <span class="call">${NAMES.map((n2, i) => `${n2} ${s.bids[i]}/${s.tricks[i]}${s.result.pts[i] ? ` +${s.result.pts[i]}` : ''}`).join(' · ')}</span>
       <span class="call">Totals: ${NAMES.map((n2, i) => `${n2} ${g.totals[i]}`).join(' · ')}${gameOver ? ` · GAME: ${NAMES[g.totals.indexOf(Math.max(...g.totals))]} wins` : ''}</span>
-      <button class="big" onClick=${() => {
+      <button data-usage="next-hand" class="big" onClick=${() => {
         if (gameOver) { g.roundNo = 0; g.dealer = 3; g.totals = [0, 0, 0, 0]; }
         else { g.roundNo++; g.dealer = (g.dealer + 1) % 4; }
         g.s = newRound(g.roundNo, g.dealer); g.showTrick = null; bump();
@@ -122,7 +122,7 @@ function Table({ onResult }) {
     </div>`}
 
     ${myBid && html`<div class="btnrow"><span class="scene">Your bid${forbidden !== null ? ` (hook forbids ${forbidden})` : ''}:</span>
-      ${Array.from({ length: s.n + 1 }, (_, i) => html`<button class="hint" disabled=${i === forbidden}
+      ${Array.from({ length: s.n + 1 }, (_, i) => html`<button data-usage="bid" class="hint" disabled=${i === forbidden}
         onClick=${() => { submitBid(s, 0, i); bump(); }}>${i}</button>`)}
     </div>`}
 

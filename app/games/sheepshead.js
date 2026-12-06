@@ -239,7 +239,7 @@ function Table({ onResult }) {
   const POS = ['me', 'l', 'tl', 'tr', 'r']; // seat index -> spot on the felt
 
   return html`<div class="table">
-    <button class="scorestrip" title="Tap for the full score sheet"
+    <button data-usage="score-sheet" class="scorestrip" title="Tap for the full score sheet"
       onClick=${() => { g.sheetOpen = true; bump(); }}>
       ${[0, 1, 2, 3, 4].map(i => html`<span class="ss ${g.scores[i] > 0 ? 'pos' : g.scores[i] < 0 ? 'neg' : ''}">${seatName(i)} ${fmt(g.scores[i])}</span>`)}
     </button>
@@ -268,7 +268,7 @@ function Table({ onResult }) {
     ${s.phase === 'done' && html`<div class="verdict ${s.result.win === (s.picker === 0 || s.partner === 0) ? 'good' : 'bad'}">
       <b>${s.result.win ? 'Picker side wins' : 'Defenders win'} ${s.result.pickerPts}–${s.result.defPts}${s.result.stake > 1 ? ' · ' + (s.result.stake === 2 ? 'no schneider! ×2' : 'no trick! ×3') : ''}${!s.result.win ? ' · bump ×2' : ''}</b>
       <span class="call">${[0, 1, 2, 3, 4].map(i => `${seatName(i)} ${fmt(s.result.delta[i])}`).join(' · ')}</span>
-      <button class="big" onClick=${() => { g.s = newHand((s.dealer + 1) % 5); g.buriedSel = []; g.note = ''; g.lastTrick = null; g.talk = null; bump(); }}>Next hand</button>
+      <button data-usage="next-hand" class="big" onClick=${() => { g.s = newHand((s.dealer + 1) % 5); g.buriedSel = []; g.note = ''; g.lastTrick = null; g.talk = null; bump(); }}>Next hand</button>
     </div>`}
 
     ${g.sheetOpen && html`<div class="tour-backdrop" onClick=${() => { g.sheetOpen = false; bump(); }}>
@@ -284,13 +284,13 @@ function Table({ onResult }) {
               : r.partner === i ? html`<span class="mark partner">Pa</span>` : null}
           </div>`))}
         </div>`}
-        <button class="big" onClick=${() => { g.sheetOpen = false; bump(); }}>Close</button>
+        <button data-usage="close-sheet" class="big" onClick=${() => { g.sheetOpen = false; bump(); }}>Close</button>
       </div>
     </div>`}
 
     ${myTurnPick && html`<div class="btnrow">
-      <button class="big" onClick=${() => { pick(s, 0); bump(); }}>Pick</button>
-      <button class="big alt" onClick=${() => { pass(s); bump(); }}>Pass</button>
+      <button data-usage="pick" class="big" onClick=${() => { pick(s, 0); bump(); }}>Pick</button>
+      <button data-usage="pass" class="big alt" onClick=${() => { pass(s); bump(); }}>Pass</button>
     </div>`}
     ${myTurnPick && g.coach && (() => {
       const ev = evalPick(human, (5 - (s.dealer + 1) % 5) % 5);
@@ -298,8 +298,8 @@ function Table({ onResult }) {
     })()}
 
     ${myBury && html`<p class="scene">Tap two cards to bury${g.buriedSel.length === 2 ? ', then call a suit' : ''}.
-      ${callOpts.map(su => html`<button class="hint" onClick=${() => { buryAndCall(s, g.buriedSel, su); g.buriedSel = []; bump(); }}>Call ${GLYPH[su]}</button>`)}
-      ${g.buriedSel.length === 2 && !callOpts.length && html`<button class="hint" onClick=${() => { buryAndCall(s, g.buriedSel, null); g.buriedSel = []; bump(); }}>Go alone</button>`}
+      ${callOpts.map(su => html`<button data-usage="call-suit" class="hint" onClick=${() => { buryAndCall(s, g.buriedSel, su); g.buriedSel = []; bump(); }}>Call ${GLYPH[su]}</button>`)}
+      ${g.buriedSel.length === 2 && !callOpts.length && html`<button data-usage="go-alone" class="hint" onClick=${() => { buryAndCall(s, g.buriedSel, null); g.buriedSel = []; bump(); }}>Go alone</button>`}
     </p>`}
     ${myBury && g.coach && (() => {
       const sb = suggestBury(s.hands[0]);

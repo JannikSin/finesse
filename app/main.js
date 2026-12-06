@@ -88,9 +88,9 @@ function Tour({ onDone }) {
       <p>${step.body}</p>
       <span class="tour-dots">${TOUR.map((_, d) => (d === i ? '●' : '○')).join(' ')}</span>
       <div class="tour-row">
-        <button class="skip" onClick=${onDone}>Skip the tour</button>
-        ${i > 0 && html`<button class="hint" onClick=${() => setI(i - 1)}>Back</button>`}
-        <button class="big" onClick=${() => (i + 1 < TOUR.length ? setI(i + 1) : onDone())}>
+        <button class="skip" data-usage="tour-skip" onClick=${onDone}>Skip the tour</button>
+        ${i > 0 && html`<button class="hint" data-usage="tour-back" onClick=${() => setI(i - 1)}>Back</button>`}
+        <button class="big" data-usage="tour-next" onClick=${() => (i + 1 < TOUR.length ? setI(i + 1) : onDone())}>
           ${i + 1 < TOUR.length ? 'Next' : 'Done'}
         </button>
       </div>
@@ -130,9 +130,9 @@ function App() {
   return html`<div class="shell">
     ${tour && html`<${Tour} onDone=${endTour} />`}
     <header>
-      ${back ? html`<a class="back" href=${back}>←</a>` : html`<span class="paw">🃏</span>`}
+      ${back ? html`<a class="back" data-usage="back" href=${back}>←</a>` : html`<span class="paw">🃏</span>`}
       <h1>${title}</h1>
-      <button class="helpbtn" title="Show the tour" onClick=${() => setTour(true)}>?</button>
+      <button class="helpbtn" data-usage="tour-open" title="Show the tour" onClick=${() => setTour(true)}>?</button>
     </header>
     ${home || !g ? html`<${Home} />`
       : !mode ? html`<${GameMenu} g=${g} />`
@@ -160,7 +160,7 @@ function Home() {
       const gs = STATS.games[g.id] || {};
       const tot = Object.values(gs).reduce((n, d) => n + d.total, 0);
       const right = Object.values(gs).reduce((n, d) => n + d.right, 0);
-      return html`<a class="tile" href=${'#' + g.id}>
+      return html`<a class="tile" data-usage=${'game:' + g.id} href=${'#' + g.id}>
         <b>${g.glyph} ${g.name}</b>
         <span>${g.tagline}${tot ? ` · drills ${right}/${tot}` : ''}</span>
       </a>`;
@@ -173,19 +173,19 @@ function GameMenu({ g }) {
   const t = STATS.table[g.id];
   return html`<div class="home">
     <p class="tag">${g.tagline}</p>
-    ${g.drills.map(d => html`<a class="tile" href=${'#' + g.id + '/' + d.id}>
+    ${g.drills.map(d => html`<a class="tile" data-usage=${'drill:' + d.id} href=${'#' + g.id + '/' + d.id}>
       <b>${d.title}</b><span>${d.hint} · ${pct((STATS.games[g.id] || {})[d.id])}</span>
     </a>`)}
     ${Object.entries(g.screens || {}).map(([id, s]) => {
       const st = (STATS.games[g.id] || {})[id];
-      return html`<a class="tile" href=${'#' + g.id + '/' + id}>
+      return html`<a class="tile" data-usage=${'drill:' + id} href=${'#' + g.id + '/' + id}>
         <b>${s.title}</b><span>${s.hint}${st && st.total ? ` · ${pct(st)}` : ''}</span>
       </a>`;
     })}
-    ${g.Table ? html`<a class="tile" href=${'#' + g.id + '/table'}>
+    ${g.Table ? html`<a class="tile" data-usage="table" href=${'#' + g.id + '/table'}>
       <b>At the Table</b><span>Play full hands against the bots.${t ? ` ${t.hands} hands, ${t.won} won.` : ''}</span>
     </a>` : html`<div class="tile dim"><b>At the Table</b><span>Bots for ${g.name} are on the bench: drills and study first.</span></div>`}
-    <a class="tile" href=${'#' + g.id + '/study'}><b>Study</b><span>The rules and the numbers behind the drills.</span></a>
+    <a class="tile" data-usage="study" href=${'#' + g.id + '/study'}><b>Study</b><span>The rules and the numbers behind the drills.</span></a>
   </div>`;
 }
 
@@ -213,17 +213,17 @@ function Drill({ g, drill }) {
         : drill.kind === 'cards' ? (c => setSel(s => s.includes(c) ? s.filter(x => x !== c) : [...s, c].slice(-count)))
         : null} />
     ${!answer && drill.kind === 'choice' && html`<div class="btnrow wrap">
-      ${scene.choices.map(ch => html`<button class="big ${ch.id === 'pass' ? 'alt' : ''}" disabled=${ch.disabled}
+      ${scene.choices.map(ch => html`<button data-usage="drill-choice" class="big ${ch.id === 'pass' ? 'alt' : ''}" disabled=${ch.disabled}
         onClick=${() => choose(ch.id)}>${ch.label}</button>`)}
     </div>`}
     ${!answer && drill.kind === 'cards' && sel.length === count && html`<div class="btnrow">
-      <button class="big" onClick=${() => choose(sel)}>Confirm</button>
+      <button class="big" data-usage="drill-confirm" onClick=${() => choose(sel)}>Confirm</button>
     </div>`}
     ${answer && html`<div class="verdict ${answer.right ? 'good' : 'bad'}">
       <b>${answer.title}</b>
       ${answer.lead && html`<span class="call">${answer.lead}</span>`}
       ${answer.detail && answer.detail.length ? html`<ul>${answer.detail.map(r => html`<li>${r}</li>`)}</ul>` : ''}
-      <button class="big" onClick=${next}>Next deal</button>
+      <button class="big" data-usage="next-deal" onClick=${next}>Next deal</button>
     </div>`}
     <p class="stats">${st.right}/${st.total} · streak ${st.streak}</p>
   </div>`;

@@ -17,7 +17,7 @@ export const frenchView = (c, ringFn) => ({
 
 export function Card({ c, toView, onClick, dim, sel, small }) {
   const v = toView(c);
-  return html`<button
+  return html`<button data-usage="card"
     class="card tone-${v.tone} ${v.ring ? 'trump' : ''} ${dim ? 'dim' : ''} ${sel ? 'sel' : ''} ${small ? 'small' : ''} ${onClick ? 'live' : ''}"
     onClick=${onClick} disabled=${!onClick}>
     <span class="rank">${v.label}</span><span class="suit">${v.glyph}</span>
@@ -64,8 +64,8 @@ export function TableControls({ pref, coach, onLevel, onCoach }) {
   return html`<div class="controls">
     ${open && html`<div class="btnrow wrap controls-row">
       <span class="scene">Bots:</span>
-      ${BOT_LEVELS.map(l => html`<button class="hint ${pref === l ? 'on' : ''}" onClick=${() => onLevel(l)}>${l}</button>`)}
-      <button class="hint ${coach ? 'on' : ''}" onClick=${() => onCoach(!coach)}>coach ${coach ? 'on' : 'off'}</button>
+      ${BOT_LEVELS.map(l => html`<button data-usage="bot-level" class="hint ${pref === l ? 'on' : ''}" onClick=${() => onLevel(l)}>${l}</button>`)}
+      <button data-usage="coach-toggle" class="hint ${coach ? 'on' : ''}" onClick=${() => onCoach(!coach)}>coach ${coach ? 'on' : 'off'}</button>
     </div>`}
     ${open && html`<div class="btnrow wrap controls-row speedrow">
       <span class="scene">Bot speed:</span>
@@ -75,7 +75,7 @@ export function TableControls({ pref, coach, onLevel, onCoach }) {
         onInput=${e => { const v = Number(e.target.value); setSpeed(v); setSpeedPref(v); }} />
       <span class="scene">slow · ${(speed / 1000).toFixed(1)}s pause</span>
     </div>`}
-    <button class="hint gear" title="Table settings: bot strength and coach"
+    <button data-usage="table-settings" class="hint gear" title="Table settings: bot strength and coach"
       onClick=${() => setOpen(!open)}>${open ? '✕ close settings' : '⚙'}</button>
   </div>`;
 }

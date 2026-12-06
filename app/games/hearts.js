@@ -110,14 +110,14 @@ function Table({ onResult }) {
     ${s.phase === 'done' && html`<div class="verdict ${s.result.delta[0] === Math.min(...s.result.delta) ? 'good' : 'bad'}">
       <b>${s.result.shooter >= 0 ? `${NAMES[s.result.shooter]} shot the moon!` : `Hand over: ${s.result.delta.map((d, i) => `${NAMES[i]} +${d}`).join(' · ')}`}</b>
       <span class="call">Totals: ${g.scores.map((sc, i) => `${NAMES[i]} ${sc}`).join(' · ')}${over ? ` · GAME: ${NAMES[g.scores.indexOf(Math.min(...g.scores))]} wins` : ''}</span>
-      <button class="big" onClick=${() => {
+      <button data-usage="next-hand" class="big" onClick=${() => {
         if (over) { g.scores = [0, 0, 0, 0]; g.handNo = 0; } else g.handNo++;
         g.s = prep(newHand(g.handNo), g); g.passSel = []; g.showTrick = null; bump();
       }}>${over ? 'New game' : 'Next hand'}</button>
     </div>`}
 
     ${myPass && html`<div class="btnrow"><span class="scene">Pick three to pass ${s.passDir}.</span>
-      ${g.passSel.length === 3 && html`<button class="big" onClick=${() => {
+      ${g.passSel.length === 3 && html`<button data-usage="pass-cards" class="big" onClick=${() => {
         submitPass(s, 0, g.passSel); startPlay(s); g.passSel = []; bump();
       }}>Pass them</button>`}
     </div>`}

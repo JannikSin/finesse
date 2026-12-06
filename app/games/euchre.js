@@ -170,21 +170,21 @@ function Table({ onResult }) {
     ${s.phase === 'done' && html`<div class="verdict ${s.result.delta[0] > 0 ? 'good' : 'bad'}">
       <b>${s.result.euchred ? `Euchred! Defenders +2` : s.result.march ? `March! Makers +${s.result.delta[s.result.makers]}` : `Makers take ${s.result.taken}, +1`}</b>
       <span class="call">Us ${g.scores[0]} · Them ${g.scores[1]}${Math.max(...g.scores) >= 10 ? (g.scores[0] >= 10 ? ' · GAME: you win!' : ' · GAME: they win.') : ''}</span>
-      <button class="big" onClick=${() => {
+      <button data-usage="next-hand" class="big" onClick=${() => {
         if (Math.max(...g.scores) >= 10) g.scores = [0, 0];
         g.s = newHand((s.dealer + 1) % 4); g.showTrick = null; bump();
       }}>${Math.max(...g.scores) >= 10 ? 'New game' : 'Next hand'}</button>
     </div>`}
 
     ${myCall1 && html`<div class="btnrow">
-      <button class="big alt" onClick=${() => { callRound1(s, 0, 'pass'); bump(); }}>Pass</button>
-      <button class="big" onClick=${() => { callRound1(s, 0, 'order'); bump(); }}>${s.dealer === 0 ? 'Pick up' : 'Order up'}</button>
-      <button class="hint" onClick=${() => { callRound1(s, 0, 'alone'); bump(); }}>Alone</button>
+      <button data-usage="pass" class="big alt" onClick=${() => { callRound1(s, 0, 'pass'); bump(); }}>Pass</button>
+      <button data-usage="order-up" class="big" onClick=${() => { callRound1(s, 0, 'order'); bump(); }}>${s.dealer === 0 ? 'Pick up' : 'Order up'}</button>
+      <button data-usage="alone" class="hint" onClick=${() => { callRound1(s, 0, 'alone'); bump(); }}>Alone</button>
     </div>`}
     ${myCall2 && html`<div class="btnrow">
-      ${s.dealer !== 0 ? html`<button class="big alt" onClick=${() => { callRound2(s, 0, 'pass'); bump(); }}>Pass</button>` : ''}
+      ${s.dealer !== 0 ? html`<button data-usage="pass" class="big alt" onClick=${() => { callRound2(s, 0, 'pass'); bump(); }}>Pass</button>` : ''}
       ${SUITS.filter(su => su !== s.upcard[1]).map(su =>
-        html`<button class="big" onClick=${() => { callRound2(s, 0, su); bump(); }}>${GLYPH[su]}</button>`)}
+        html`<button data-usage="call-suit" class="big" onClick=${() => { callRound2(s, 0, su); bump(); }}>${GLYPH[su]}</button>`)}
     </div>`}
     ${myDiscard && html`<p class="scene">You picked it up: tap a card to discard.</p>`}
     ${s.sitout === 0 && s.phase === 'play' && html`<p class="scene">${NAMES[s.maker]} is alone: you sit this one out.</p>`}

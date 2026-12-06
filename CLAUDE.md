@@ -35,7 +35,11 @@ header comment of each study section / game file.
 ## Hard rules (public repo)
 - No real names anywhere in repo.
 - Zero `innerHTML` / `eval`. CSP pinned; import map byte-identical to tally's.
-- Zero runtime network calls beyond same-origin.
+- Zero runtime network calls beyond same-origin, with two named exceptions that both go to
+  David's private Worker and nowhere else: the improvements button (`suggest.js`) and the usage
+  counter (`usage.js`). Amended by David's yes, 12/5/2026 9:51 pm: every app tracks usage, and
+  nothing tracked ever leaves his private store or is released to the public. `usage.js` sends
+  counts and fixed control labels only (`data-usage`), nothing about a hand. No third-party analytics.
 - **sw.js activate cleanup must stay prefixed `finesse-`**: all of this owner's PWAs
   share the janniksin.github.io origin, and an unprefixed cleanup evicts tally,
   bonmot and grandstand caches. Never remove that filter.

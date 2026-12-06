@@ -40,18 +40,18 @@ function BidBox({ a, onCall, onUndo, canUndo }) {
   const pick = call => { setLvl(null); onCall(call); };
   return html`<div class="bidbox">
     <div class="btnrow wrap">
-      ${words.map(b => html`<button class="hint callword" onClick=${() => pick(b)}>${b === 'P' ? 'Pass' : b === 'X' ? 'Dbl' : 'Rdbl'}</button>`)}
-      ${canUndo && html`<button class="hint undo" onClick=${() => { setLvl(null); onUndo(); }}>↩ Undo</button>`}
+      ${words.map(b => html`<button data-usage="call-word" class="hint callword" onClick=${() => pick(b)}>${b === 'P' ? 'Pass' : b === 'X' ? 'Dbl' : 'Rdbl'}</button>`)}
+      ${canUndo && html`<button data-usage="undo-call" class="hint undo" onClick=${() => { setLvl(null); onUndo(); }}>↩ Undo</button>`}
     </div>
     <div class="btnrow wrap">
-      ${[1, 2, 3, 4, 5, 6, 7].map(l => html`<button class="hint lvl ${lvl === l ? 'on' : ''}"
+      ${[1, 2, 3, 4, 5, 6, 7].map(l => html`<button data-usage="bid-level" class="hint lvl ${lvl === l ? 'on' : ''}"
         disabled=${!legalLevel(l)} onClick=${() => setLvl(lvl === l ? null : l)}>${l}</button>`)}
     </div>
     ${lvl !== null && html`<div class="btnrow wrap">
       ${STRAINS.map(st => {
         const call = `${lvl}${st}`;
         const [glyph, tone] = STRAIN_VIEW[st];
-        return html`<button class="hint strain ${tone}" disabled=${!lc.includes(call)}
+        return html`<button data-usage="bid-strain" class="hint strain ${tone}" disabled=${!lc.includes(call)}
           onClick=${() => pick(call)}>${lvl}${glyph}</button>`;
       })}
     </div>`}
@@ -333,13 +333,13 @@ function Table({ onResult }) {
     ${a.phase === 'done' && html`<div class="verdict ${(a.result.score > 0) === (declSide === 0) ? 'good' : 'bad'}">
       <b>${contractStr(a.contract)} by ${NAMES[a.contract.declarer]}: ${a.result.made ? `made ${a.result.tricksTaken - 6 - a.contract.level > 0 ? '+' + (a.result.tricksTaken - 6 - a.contract.level) : 'exactly'}` : `down ${6 + a.contract.level - a.result.tricksTaken}`} · ${a.result.score > 0 ? '+' : ''}${a.result.score}${a.result.game ? ' · GAME bonus' : ''}${a.contract.vul ? ' · vul' : ''}</b>
       <span class="call">We ${g.scores[0]} · They ${g.scores[1]}</span>
-      <button class="big" onClick=${() => { freshDeal(); bump(); }}>Next deal</button>
+      <button data-usage="next-deal" class="big" onClick=${() => { freshDeal(); bump(); }}>Next deal</button>
     </div>`}
 
     ${myCall && html`<${BidBox} a=${a} onCall=${callAs} onUndo=${undoCall} canUndo=${g.myCalls.length > 0} />`}
     ${humanIsDummy && a.phase === 'play' && html`<p class="scene">You are dummy: ${NAMES[a.contract.declarer]} plays both hands. Watch and learn.</p>`}
 
-    ${myCall && g.coach && !g.peek && html`<button class="hint peek" onClick=${() => { g.peek = true; bump(); }}>💡 hint</button>`}
+    ${myCall && g.coach && !g.peek && html`<button data-usage="hint" class="hint peek" onClick=${() => { g.peek = true; bump(); }}>💡 hint</button>`}
     ${myCall && g.coach && g.peek && (() => {
       const adv = adviseCall(a, 0);
       return html`<${CoachNote} text=${`SAYC: ${callLabel(adv.call)}. ${adv.why}`} />`;
@@ -461,8 +461,8 @@ function Auction({ onResult }) {
       ${!a.match && html`<span class="call">Book auction: ${auctionLineOf(a.sys)} → ${contractLabel(a.sys)}</span>`}
       <span class="call">Matched ${g.matched}/${g.hands} this session</span>
       <div class="btnrow">
-        <button class="big" onClick=${next}>Next deal</button>
-        ${!a.match && html`<button class="hint" onClick=${again}>↩ Bid it again</button>`}
+        <button data-usage="next-deal" class="big" onClick=${next}>Next deal</button>
+        ${!a.match && html`<button data-usage="bid-again" class="hint" onClick=${again}>↩ Bid it again</button>`}
       </div>
     </div>`}
     ${over && [2, 1, 3].map(seat => html`<div class="reveal">
@@ -471,7 +471,7 @@ function Auction({ onResult }) {
     </div>`)}
 
     ${myCall && html`<${BidBox} a=${a} onCall=${callAs} onUndo=${undoCall} canUndo=${g.myCalls.length > 0} />`}
-    ${myCall && g.coach && !g.peek && html`<button class="hint peek" onClick=${() => { g.peek = true; bump(); }}>💡 hint</button>`}
+    ${myCall && g.coach && !g.peek && html`<button data-usage="hint" class="hint peek" onClick=${() => { g.peek = true; bump(); }}>💡 hint</button>`}
     ${myCall && g.coach && g.peek && (() => {
       const adv = adviseCall(a, 0);
       return html`<${CoachNote} text=${`System: ${callLabel(adv.call)}. ${adv.why}`} />`;
@@ -480,9 +480,9 @@ function Auction({ onResult }) {
 
     <div class="btnrow wrap controls-row">
       <span class="scene">Openings:</span>
-      ${[13, 12].map(n => html`<button class="hint ${getOpenMin() === n ? 'on' : ''}"
+      ${[13, 12].map(n => html`<button data-usage="open-min" class="hint ${getOpenMin() === n ? 'on' : ''}"
         onClick=${() => { saveOpenMin(n); bump(); }}>${n}+ ${n === 13 ? '(book)' : '(home game)'}</button>`)}
-      <button class="hint ${g.coach ? 'on' : ''}" onClick=${() => { g.coach = !g.coach; setCoachPref(g.coach); bump(); }}>coach ${g.coach ? 'on' : 'off'}</button>
+      <button data-usage="coach-toggle" class="hint ${g.coach ? 'on' : ''}" onClick=${() => { g.coach = !g.coach; setCoachPref(g.coach); bump(); }}>coach ${g.coach ? 'on' : 'off'}</button>
     </div>
     <div class="me ${myCall ? 'turn' : ''}">
       <span>You · Moss is your partner</span>
@@ -542,7 +542,7 @@ function ConvCard({ cv, st, record }) {
   const right = scene && picked !== null && picked === scene.answer;
 
   return html`<details class="conv" key=${cv.id} ...${scene ? { open: true } : {}}>
-    <summary><b>${cv.name}</b> · ${cv.bid}
+    <summary data-usage="convention-card"><b>${cv.name}</b> · ${cv.bid}
       <span class="dots ${streak >= 5 ? 'full' : ''}" title="practice streak">${'●'.repeat(streak)}${'○'.repeat(5 - streak)}</span>
     </summary>
     <p class="hook">${cv.hook}</p>
@@ -552,7 +552,7 @@ function ConvCard({ cv, st, record }) {
       <ul>${cv.schedule.map(s => html`<li>${s}</li>`)}</ul>
       <p class="coachnote">⚠ ${cv.trap}</p>
       ${canPractice && html`<div class="btnrow">
-        <button class="big" onClick=${deal}>${owed ? `Practice · ${owed} owed` : 'Practice this'}</button>
+        <button data-usage="practice-convention" class="big" onClick=${deal}>${owed ? `Practice · ${owed} owed` : 'Practice this'}</button>
         ${st && st.total > 0 && html`<span class="stats">${st.right}/${st.total} hands</span>`}
       </div>`}
     </div>`}
@@ -563,15 +563,15 @@ function ConvCard({ cv, st, record }) {
       <${Hand} cards=${scene.hand} toView=${toView} />
       <p class="stats">${hcp(scene.hand)} HCP</p>
       ${picked === null && html`<div class="btnrow wrap">
-        ${scene.choices.map(ch => html`<button class="big" onClick=${() => answer(ch.id)}>${ch.label}</button>`)}
+        ${scene.choices.map(ch => html`<button data-usage="convention-answer" class="big" onClick=${() => answer(ch.id)}>${ch.label}</button>`)}
       </div>`}
       ${picked !== null && html`<div class="verdict ${right ? 'good' : 'bad'}">
         <b>${right ? (scene.review ? 'Debt cleared.' : 'Locked in.') : (scene.review ? 'Still owed.' : 'Not yet.')}</b>
         <span class="call">${(scene.choices.find(c => c.id === scene.answer) || {}).label}: ${scene.why}</span>
         <span class="call hookline">${cv.hook}</span>
         <div class="btnrow">
-          <button class="big" onClick=${deal}>Next hand</button>
-          <button class="hint" onClick=${() => { setScene(null); setPicked(null); }}>Back to the card</button>
+          <button data-usage="next-hand" class="big" onClick=${deal}>Next hand</button>
+          <button data-usage="back-to-card" class="hint" onClick=${() => { setScene(null); setPicked(null); }}>Back to the card</button>
         </div>
       </div>`}
     </div>`}
@@ -593,11 +593,11 @@ function Conventions() {
     <p class="spinehead">The spine · the six numbers the whole system hangs on</p>
     <${NumRow} tiles=${SPINE} />
     ${CONVENTIONS.map(cv => html`<${ConvCard} key=${cv.id} cv=${cv} st=${mastery[cv.id]} record=${record} />`)}
-    <a class="tile" href="#bridge/convention"><b>Convention Check</b><span>The mixed drill: quiz questions across all ${CONVENTIONS.length} plus dealt hands. Different muscle, same numbers.</span></a>
-    <a class="tile" href="#bridge/auction"><b>Bid the Hand</b><span>Whole auctions where the conventions show up uninvited. The final exam.</span></a>
+    <a class="tile" data-usage="drill:convention" href="#bridge/convention"><b>Convention Check</b><span>The mixed drill: quiz questions across all ${CONVENTIONS.length} plus dealt hands. Different muscle, same numbers.</span></a>
+    <a class="tile" data-usage="drill:auction" href="#bridge/auction"><b>Bid the Hand</b><span>Whole auctions where the conventions show up uninvited. The final exam.</span></a>
     <div class="btnrow wrap controls-row">
       <span class="scene">Openings:</span>
-      ${[13, 12].map(n => html`<button class="hint ${getOpenMin() === n ? 'on' : ''}"
+      ${[13, 12].map(n => html`<button data-usage="open-min" class="hint ${getOpenMin() === n ? 'on' : ''}"
         onClick=${() => { saveOpenMin(n); bump(); }}>${n}+ ${n === 13 ? '(book SAYC)' : '(home game)'}</button>`)}
     </div>
     <p class="stats">Book SAYC opens on 13+ total points (Rule of 20 for shapely 11s). The 12+ setting is Standard American played light, modern 2/1 style: drills, bots and coach all follow it. The same numbers ride the Bridge deck in Bonmot for daily recall.</p>

@@ -3,7 +3,8 @@
 Learn card games by making the decisions that matter.
 
 A free, offline-capable trainer for six classic games. No account, no ads, no
-network calls: everything runs in your browser.
+third-party analytics: everything runs in your browser. (The owner's copy counts opens and button
+presses to his own private store: labels and counts only.)
 
 ## Games
 | Game | Drills | Play vs bots |
